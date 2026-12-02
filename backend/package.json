@@ -7,6 +7,7 @@
     "typecheck": "bun check",
     "db:generate": "bun --env-file=../.env --bun drizzle-kit generate",
     "db:migrate": "bun --env-file=../.env --bun drizzle-kit migrate",
+    "db:seed": "bun --env-file=../.env run src/db/seed.ts",
     "db:studio": "bun --env-file=../.env --bun drizzle-kit studio",
     "db:erd": "bunx @liam-hq/cli erd build --format drizzle --input src/db/schema.ts --output-dir dist/erd",
     "db:erd:serve": "bunx serve dist/erd",
