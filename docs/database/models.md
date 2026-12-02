@@ -365,3 +365,19 @@ erDiagram
 | **PU11** Zakup biletu przez Internet | Klient | `ticket_types`, `tickets`, `audit_logs` | Transakcyjny zapis anonimowego biletu z unikalnym `ticket_code` i snapshotem cen (`ONLINE`), rollback przy odrzuceniu płatności, zapis `audit_logs` (`TICKET_SOLD_ONLINE`); dane do faktury i e-maila przetwarzane wyłącznie poza bazą. |
 | **PU12** Przeglądanie bieżącego obłożenia stref | Klient | `v_zone_occupancy` (`zones`) | Odczyt bieżącej liczby osób, limitu, wolnych miejsc, procentowego zajętości i statusu dostępności stref. |
 
+---
+
+## 6. Generowanie interaktywnego diagramu ERD (Liam)
+
+Interaktywny diagram fizyczny (HTML/JS/CSS) generowany jest bezpośrednio ze schematu Drizzle (`backend/src/db/schema.ts`) przy użyciu narzędzia **Liam ERD** (`@liam-hq/cli`). Wygenerowane pliki trafiają do ignorowanego przez Git katalogu `backend/dist/erd`.
+
+```bash
+# 1. Wygeneruj interaktywny diagram ERD ze schematu Drizzle
+bun run db:erd
+
+# 2. Uruchom lokalny serwer HTTP, aby otworzyć diagram w przeglądarce
+bun run db:erd:serve
+```
+
+> Wygenerowany katalog `backend/dist/erd` należy otwierać przez lokalny serwer HTTP (nie bezpośrednio przez `file://`).
+
