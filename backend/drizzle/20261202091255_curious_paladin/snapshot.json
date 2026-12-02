@@ -1,0 +1,2650 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "885cf0a6-8719-4ca5-a4eb-fb5a14e0442d",
+  "prevIds": [
+    "c6dd6eb0-cae2-42b1-91b4-2db397fe6d52"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "audit_event_type"
+      ],
+      "writes": [
+        "s|enum|public.audit_event_type",
+        "n|enum|public.audit_event_type",
+        "e|enum|public.audit_event_type",
+        "n|type|public.audit_event_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "employee_role"
+      ],
+      "writes": [
+        "s|enum|public.employee_role",
+        "n|enum|public.employee_role",
+        "e|enum|public.employee_role",
+        "n|type|public.employee_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "passage_event_type"
+      ],
+      "writes": [
+        "s|enum|public.passage_event_type",
+        "n|enum|public.passage_event_type",
+        "e|enum|public.passage_event_type",
+        "n|type|public.passage_event_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "purchase_channel"
+      ],
+      "writes": [
+        "s|enum|public.purchase_channel",
+        "n|enum|public.purchase_channel",
+        "e|enum|public.purchase_channel",
+        "n|type|public.purchase_channel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "rfid_band_status"
+      ],
+      "writes": [
+        "s|enum|public.rfid_band_status",
+        "n|enum|public.rfid_band_status",
+        "e|enum|public.rfid_band_status",
+        "n|type|public.rfid_band_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "visit_status"
+      ],
+      "writes": [
+        "s|enum|public.visit_status",
+        "n|enum|public.visit_status",
+        "e|enum|public.visit_status",
+        "n|type|public.visit_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "audit_logs"
+      ],
+      "writes": [
+        "s|tbl|public.audit_logs",
+        "n|tbl|public.audit_logs",
+        "e|tbl|public.audit_logs",
+        "n|rel|public.audit_logs",
+        "n|type|public.audit_logs",
+        "n|rel|public.audit_logs_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.audit_event_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "employees"
+      ],
+      "writes": [
+        "s|tbl|public.employees",
+        "n|tbl|public.employees",
+        "e|tbl|public.employees",
+        "n|rel|public.employees",
+        "n|type|public.employees",
+        "n|rel|public.employees_pkey",
+        "n|rel|public.employees_email_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.employee_role"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "passage_events"
+      ],
+      "writes": [
+        "s|tbl|public.passage_events",
+        "n|tbl|public.passage_events",
+        "e|tbl|public.passage_events",
+        "n|rel|public.passage_events",
+        "n|type|public.passage_events",
+        "n|rel|public.passage_events_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.passage_event_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "rfid_bands"
+      ],
+      "writes": [
+        "s|tbl|public.rfid_bands",
+        "n|tbl|public.rfid_bands",
+        "e|tbl|public.rfid_bands",
+        "n|rel|public.rfid_bands",
+        "n|type|public.rfid_bands",
+        "n|rel|public.rfid_bands_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.rfid_band_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ticket_type_zones"
+      ],
+      "writes": [
+        "s|tbl|public.ticket_type_zones",
+        "n|tbl|public.ticket_type_zones",
+        "e|tbl|public.ticket_type_zones",
+        "n|rel|public.ticket_type_zones",
+        "n|type|public.ticket_type_zones",
+        "n|rel|public.pk_ticket_type_zones"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ticket_types"
+      ],
+      "writes": [
+        "s|tbl|public.ticket_types",
+        "n|tbl|public.ticket_types",
+        "e|tbl|public.ticket_types",
+        "n|rel|public.ticket_types",
+        "n|type|public.ticket_types",
+        "n|rel|public.ticket_types_pkey",
+        "n|rel|public.ticket_types_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|tbl|public.tickets",
+        "n|tbl|public.tickets",
+        "e|tbl|public.tickets",
+        "n|rel|public.tickets",
+        "n|type|public.tickets",
+        "n|rel|public.tickets_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.purchase_channel"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "visits"
+      ],
+      "writes": [
+        "s|tbl|public.visits",
+        "n|tbl|public.visits",
+        "e|tbl|public.visits",
+        "n|rel|public.visits",
+        "n|type|public.visits",
+        "n|rel|public.visits_pkey",
+        "n|rel|public.visits_ticket_code_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.visit_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "audit_logs",
+        "idx_audit_logs_event_created"
+      ],
+      "writes": [
+        "s|idx|public.idx_audit_logs_event_created",
+        "n|idx|public.idx_audit_logs_event_created",
+        "e|idx|public.idx_audit_logs_event_created",
+        "n|rel|public.idx_audit_logs_event_created"
+      ],
+      "reads": [
+        "n|tbl|public.audit_logs",
+        "n|sch|public",
+        "n|col|public.audit_logs.event_type",
+        "n|col|public.audit_logs.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "audit_logs",
+        "idx_audit_logs_employee_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_audit_logs_employee_id",
+        "n|idx|public.idx_audit_logs_employee_id",
+        "e|idx|public.idx_audit_logs_employee_id",
+        "n|rel|public.idx_audit_logs_employee_id"
+      ],
+      "reads": [
+        "n|tbl|public.audit_logs",
+        "n|sch|public",
+        "n|col|public.audit_logs.employee_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "passage_events",
+        "idx_passage_events_visit_occurred"
+      ],
+      "writes": [
+        "s|idx|public.idx_passage_events_visit_occurred",
+        "n|idx|public.idx_passage_events_visit_occurred",
+        "e|idx|public.idx_passage_events_visit_occurred",
+        "n|rel|public.idx_passage_events_visit_occurred"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|col|public.passage_events.visit_id",
+        "n|col|public.passage_events.occurred_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "passage_events",
+        "idx_passage_events_zone_occurred"
+      ],
+      "writes": [
+        "s|idx|public.idx_passage_events_zone_occurred",
+        "n|idx|public.idx_passage_events_zone_occurred",
+        "e|idx|public.idx_passage_events_zone_occurred",
+        "n|rel|public.idx_passage_events_zone_occurred"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|col|public.passage_events.zone_id",
+        "n|col|public.passage_events.occurred_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "passage_events",
+        "idx_passage_events_band_occurred"
+      ],
+      "writes": [
+        "s|idx|public.idx_passage_events_band_occurred",
+        "n|idx|public.idx_passage_events_band_occurred",
+        "e|idx|public.idx_passage_events_band_occurred",
+        "n|rel|public.idx_passage_events_band_occurred"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|col|public.passage_events.rfid_uid",
+        "n|col|public.passage_events.occurred_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ticket_type_zones",
+        "idx_ticket_type_zones_zone_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_ticket_type_zones_zone_id",
+        "n|idx|public.idx_ticket_type_zones_zone_id",
+        "e|idx|public.idx_ticket_type_zones_zone_id",
+        "n|rel|public.idx_ticket_type_zones_zone_id"
+      ],
+      "reads": [
+        "n|tbl|public.ticket_type_zones",
+        "n|sch|public",
+        "n|col|public.ticket_type_zones.zone_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tickets",
+        "idx_tickets_purchased_at"
+      ],
+      "writes": [
+        "s|idx|public.idx_tickets_purchased_at",
+        "n|idx|public.idx_tickets_purchased_at",
+        "e|idx|public.idx_tickets_purchased_at",
+        "n|rel|public.idx_tickets_purchased_at"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.tickets.purchased_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tickets",
+        "idx_tickets_ticket_type_id"
+      ],
+      "writes": [
+        "s|idx|public.idx_tickets_ticket_type_id",
+        "n|idx|public.idx_tickets_ticket_type_id",
+        "e|idx|public.idx_tickets_ticket_type_id",
+        "n|rel|public.idx_tickets_ticket_type_id"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.tickets.ticket_type_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "visits",
+        "uq_visits_active_band"
+      ],
+      "writes": [
+        "s|idx|public.uq_visits_active_band",
+        "n|idx|public.uq_visits_active_band",
+        "e|idx|public.uq_visits_active_band",
+        "n|rel|public.uq_visits_active_band"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|col|public.visits.rfid_uid"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "visits",
+        "idx_visits_status"
+      ],
+      "writes": [
+        "s|idx|public.idx_visits_status",
+        "n|idx|public.idx_visits_status",
+        "e|idx|public.idx_visits_status",
+        "n|rel|public.idx_visits_status"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|col|public.visits.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "visits",
+        "idx_visits_settled_at"
+      ],
+      "writes": [
+        "s|idx|public.idx_visits_settled_at",
+        "n|idx|public.idx_visits_settled_at",
+        "e|idx|public.idx_visits_settled_at",
+        "n|rel|public.idx_visits_settled_at"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|col|public.visits.settled_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "audit_logs"
+      ],
+      "writes": [
+        "s|fk|public.audit_logs.audit_logs_employee_id_employees_id_fkey",
+        "n|fk|public.audit_logs.audit_logs_employee_id_employees_id_fkey",
+        "e|fk|public.audit_logs.audit_logs_employee_id_employees_id_fkey",
+        "n|con|public.audit_logs.audit_logs_employee_id_employees_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.audit_logs",
+        "n|sch|public",
+        "n|tbl|public.employees",
+        "n|sch|public",
+        "n|col|public.audit_logs.employee_id",
+        "n|col|public.employees.id",
+        "e|uniqueness|public.employees.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "passage_events"
+      ],
+      "writes": [
+        "s|fk|public.passage_events.passage_events_visit_id_visits_id_fkey",
+        "n|fk|public.passage_events.passage_events_visit_id_visits_id_fkey",
+        "e|fk|public.passage_events.passage_events_visit_id_visits_id_fkey",
+        "n|con|public.passage_events.passage_events_visit_id_visits_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|col|public.passage_events.visit_id",
+        "n|col|public.visits.id",
+        "e|uniqueness|public.visits.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "passage_events"
+      ],
+      "writes": [
+        "s|fk|public.passage_events.passage_events_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "n|fk|public.passage_events.passage_events_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "e|fk|public.passage_events.passage_events_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "n|con|public.passage_events.passage_events_rfid_uid_rfid_bands_rfid_uid_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|tbl|public.rfid_bands",
+        "n|sch|public",
+        "n|col|public.passage_events.rfid_uid",
+        "n|col|public.rfid_bands.rfid_uid",
+        "e|uniqueness|public.rfid_bands.rfid_uid"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "passage_events"
+      ],
+      "writes": [
+        "s|fk|public.passage_events.passage_events_zone_id_zones_id_fkey",
+        "n|fk|public.passage_events.passage_events_zone_id_zones_id_fkey",
+        "e|fk|public.passage_events.passage_events_zone_id_zones_id_fkey",
+        "n|con|public.passage_events.passage_events_zone_id_zones_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.passage_events",
+        "n|sch|public",
+        "n|tbl|public.zones",
+        "n|sch|public",
+        "n|col|public.passage_events.zone_id",
+        "n|col|public.zones.id",
+        "e|uniqueness|public.zones.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ticket_type_zones"
+      ],
+      "writes": [
+        "s|fk|public.ticket_type_zones.ticket_type_zones_ticket_type_id_ticket_types_id_fkey",
+        "n|fk|public.ticket_type_zones.ticket_type_zones_ticket_type_id_ticket_types_id_fkey",
+        "e|fk|public.ticket_type_zones.ticket_type_zones_ticket_type_id_ticket_types_id_fkey",
+        "n|con|public.ticket_type_zones.ticket_type_zones_ticket_type_id_ticket_types_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ticket_type_zones",
+        "n|sch|public",
+        "n|tbl|public.ticket_types",
+        "n|sch|public",
+        "n|col|public.ticket_type_zones.ticket_type_id",
+        "n|col|public.ticket_types.id",
+        "e|uniqueness|public.ticket_types.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ticket_type_zones"
+      ],
+      "writes": [
+        "s|fk|public.ticket_type_zones.ticket_type_zones_zone_id_zones_id_fkey",
+        "n|fk|public.ticket_type_zones.ticket_type_zones_zone_id_zones_id_fkey",
+        "e|fk|public.ticket_type_zones.ticket_type_zones_zone_id_zones_id_fkey",
+        "n|con|public.ticket_type_zones.ticket_type_zones_zone_id_zones_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ticket_type_zones",
+        "n|sch|public",
+        "n|tbl|public.zones",
+        "n|sch|public",
+        "n|col|public.ticket_type_zones.zone_id",
+        "n|col|public.zones.id",
+        "e|uniqueness|public.zones.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tickets"
+      ],
+      "writes": [
+        "s|fk|public.tickets.tickets_ticket_type_id_ticket_types_id_fkey",
+        "n|fk|public.tickets.tickets_ticket_type_id_ticket_types_id_fkey",
+        "e|fk|public.tickets.tickets_ticket_type_id_ticket_types_id_fkey",
+        "n|con|public.tickets.tickets_ticket_type_id_ticket_types_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|tbl|public.ticket_types",
+        "n|sch|public",
+        "n|col|public.tickets.ticket_type_id",
+        "n|col|public.ticket_types.id",
+        "e|uniqueness|public.ticket_types.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "visits"
+      ],
+      "writes": [
+        "s|fk|public.visits.visits_ticket_code_tickets_ticket_code_fkey",
+        "n|fk|public.visits.visits_ticket_code_tickets_ticket_code_fkey",
+        "e|fk|public.visits.visits_ticket_code_tickets_ticket_code_fkey",
+        "n|con|public.visits.visits_ticket_code_tickets_ticket_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|tbl|public.tickets",
+        "n|sch|public",
+        "n|col|public.visits.ticket_code",
+        "n|col|public.tickets.ticket_code",
+        "e|uniqueness|public.tickets.ticket_code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "visits"
+      ],
+      "writes": [
+        "s|fk|public.visits.visits_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "n|fk|public.visits.visits_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "e|fk|public.visits.visits_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "n|con|public.visits.visits_rfid_uid_rfid_bands_rfid_uid_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|tbl|public.rfid_bands",
+        "n|sch|public",
+        "n|col|public.visits.rfid_uid",
+        "n|col|public.rfid_bands.rfid_uid",
+        "e|uniqueness|public.rfid_bands.rfid_uid"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "visits"
+      ],
+      "writes": [
+        "s|fk|public.visits.visits_assigned_by_employee_id_employees_id_fkey",
+        "n|fk|public.visits.visits_assigned_by_employee_id_employees_id_fkey",
+        "e|fk|public.visits.visits_assigned_by_employee_id_employees_id_fkey",
+        "n|con|public.visits.visits_assigned_by_employee_id_employees_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|tbl|public.employees",
+        "n|sch|public",
+        "n|col|public.visits.assigned_by_employee_id",
+        "n|col|public.employees.id",
+        "e|uniqueness|public.employees.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "visits"
+      ],
+      "writes": [
+        "s|fk|public.visits.visits_settled_by_employee_id_employees_id_fkey",
+        "n|fk|public.visits.visits_settled_by_employee_id_employees_id_fkey",
+        "e|fk|public.visits.visits_settled_by_employee_id_employees_id_fkey",
+        "n|con|public.visits.visits_settled_by_employee_id_employees_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.visits",
+        "n|sch|public",
+        "n|tbl|public.employees",
+        "n|sch|public",
+        "n|col|public.visits.settled_by_employee_id",
+        "n|col|public.employees.id",
+        "e|uniqueness|public.employees.id"
+      ]
+    },
+    {
+      "statementType": "create_view",
+      "statementTarget": [
+        "view",
+        "public",
+        "v_active_visits"
+      ],
+      "writes": [
+        "s|view|public.v_active_visits",
+        "n|view|public.v_active_visits",
+        "e|view|public.v_active_visits",
+        "n|rel|public.v_active_visits",
+        "n|type|public.v_active_visits"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "audit_logs",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "employees",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "passage_events",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "rfid_bands",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ticket_type_zones",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ticket_types",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tickets",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "visits",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "audit_event_type",
+        "values": [
+          "TICKET_SOLD_ONLINE",
+          "BAND_ASSIGNED",
+          "VISIT_SETTLED",
+          "BAND_RELEASED",
+          "FINANCIAL_REPORT_GENERATED",
+          "PRICING_UPDATED"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "employee_role",
+        "values": [
+          "CASHIER",
+          "MANAGER"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "passage_event_type",
+        "values": [
+          "ENTRY",
+          "EXIT"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "purchase_channel",
+        "values": [
+          "ONLINE",
+          "CASH_DESK"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "rfid_band_status",
+        "values": [
+          "FREE",
+          "ACTIVE",
+          "LOST",
+          "DAMAGED"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "visit_status",
+        "values": [
+          "ACTIVE",
+          "SETTLED",
+          "CLOSED"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "audit_logs_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "event_type",
+        "type": "audit_event_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "employee_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "entity_type",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "entity_id",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "details",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "employees_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "first_name",
+        "type": "varchar(80)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "last_name",
+        "type": "varchar(80)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "email",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "password_hash",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "role",
+        "type": "employee_role",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "is_active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "passage_events_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "visit_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "rfid_uid",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "zone_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "event_type",
+        "type": "passage_event_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "is_accepted",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "denial_reason",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "occurred_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rfid_bands",
+        "name": "rfid_uid",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rfid_bands",
+        "name": "status",
+        "type": "rfid_band_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'FREE'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "ticket_type_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "zone_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "ticket_types_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "name",
+        "type": "varchar(100)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "base_price",
+        "type": "numeric(8,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "time_limit_minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "overtime_minute_rate",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'0.00'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "is_active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "ticket_code",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "ticket_type_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "purchase_channel",
+        "type": "purchase_channel",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "base_price",
+        "type": "numeric(8,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "overtime_minute_rate",
+        "type": "numeric(6,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "time_limit_minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "is_paid",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "purchased_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "visits_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "ticket_code",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "rfid_uid",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "status",
+        "type": "visit_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'ACTIVE'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "assigned_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "entered_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "settled_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "closed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "overtime_minutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "overtime_surcharge",
+        "type": "numeric(8,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'0.00'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "zone_surcharge",
+        "type": "numeric(8,2)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'0.00'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "assigned_by_employee_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "settled_by_employee_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "idx_audit_logs_event_created",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "event_type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "idx_audit_logs_employee_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "employee_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "idx_passage_events_visit_occurred",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "visit_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurred_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "idx_passage_events_zone_occurred",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "zone_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurred_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "idx_passage_events_band_occurred",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "rfid_uid",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurred_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "idx_ticket_type_zones_zone_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "zone_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "idx_tickets_purchased_at",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "purchased_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "idx_tickets_ticket_type_id",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "ticket_type_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "uq_visits_active_band",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "rfid_uid",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" <> 'CLOSED'",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "idx_visits_status",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "idx_visits_settled_at",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "settled_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "audit_logs_employee_id_employees_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "employee_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "employees",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "passage_events_visit_id_visits_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "visit_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "visits",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "passage_events_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "rfid_uid"
+        ],
+        "schemaTo": "public",
+        "tableTo": "rfid_bands",
+        "columnsTo": [
+          "rfid_uid"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "passage_events_zone_id_zones_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "zone_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "zones",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "ticket_type_zones_ticket_type_id_ticket_types_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "ticket_type_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ticket_types",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "ticket_type_zones_zone_id_zones_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "zone_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "zones",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "tickets_ticket_type_id_ticket_types_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "ticket_type_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ticket_types",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_ticket_code_tickets_ticket_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "ticket_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tickets",
+        "columnsTo": [
+          "ticket_code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_rfid_uid_rfid_bands_rfid_uid_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "rfid_uid"
+        ],
+        "schemaTo": "public",
+        "tableTo": "rfid_bands",
+        "columnsTo": [
+          "rfid_uid"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_assigned_by_employee_id_employees_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "assigned_by_employee_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "employees",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_settled_by_employee_id_employees_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "settled_by_employee_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "employees",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_type_zones",
+        "name": "pk_ticket_type_zones",
+        "columns": [
+          "ticket_type_id",
+          "zone_id"
+        ],
+        "nameExplicit": true,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "audit_logs",
+        "name": "audit_logs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "employees_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "passage_events_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "rfid_bands",
+        "name": "rfid_bands_pkey",
+        "columns": [
+          "rfid_uid"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "ticket_types_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "tickets_pkey",
+        "columns": [
+          "ticket_code"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "employees",
+        "name": "employees_email_key",
+        "nameExplicit": false,
+        "columns": [
+          "email"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "ticket_types_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "visits_ticket_code_key",
+        "nameExplicit": false,
+        "columns": [
+          "ticket_code"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "passage_events",
+        "name": "chk_passage_denial_reason",
+        "value": "(\"is_accepted\" = true AND \"denial_reason\" IS NULL) OR (\"is_accepted\" = false AND \"denial_reason\" IS NOT NULL)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "chk_ticket_type_base_price_positive",
+        "value": "\"base_price\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "chk_ticket_type_time_limit_positive",
+        "value": "\"time_limit_minutes\" IS NULL OR \"time_limit_minutes\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ticket_types",
+        "name": "chk_ticket_type_overtime_rate_non_negative",
+        "value": "\"overtime_minute_rate\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "chk_ticket_base_price_positive",
+        "value": "\"base_price\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "chk_ticket_overtime_rate_non_negative",
+        "value": "\"overtime_minute_rate\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tickets",
+        "name": "chk_ticket_time_limit_positive",
+        "value": "\"time_limit_minutes\" IS NULL OR \"time_limit_minutes\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_overtime_minutes_non_negative",
+        "value": "\"overtime_minutes\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_overtime_surcharge_non_negative",
+        "value": "\"overtime_surcharge\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_zone_surcharge_non_negative",
+        "value": "\"zone_surcharge\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_settled_timestamp",
+        "value": "\"status\" = 'ACTIVE' OR \"settled_at\" IS NOT NULL",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_closed_timestamp",
+        "value": "\"status\" <> 'CLOSED' OR \"closed_at\" IS NOT NULL",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "visits",
+        "name": "chk_visit_chronology",
+        "value": "(\"settled_at\" IS NULL OR \"settled_at\" >= \"assigned_at\") AND (\"closed_at\" IS NULL OR (\"settled_at\" IS NOT NULL AND \"closed_at\" >= \"settled_at\"))",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "v_active_visits",
+        "definition": "select \"visits\".\"id\" as \"visit_id\", \"visits\".\"rfid_uid\", \"visits\".\"ticket_code\", \"ticket_types\".\"name\" as \"ticket_type_name\", \"visits\".\"status\" as \"visit_status\", \"visits\".\"assigned_at\", \"visits\".\"entered_at\", \"tickets\".\"time_limit_minutes\", \"tickets\".\"overtime_minute_rate\", \"visits\".\"overtime_minutes\", \"visits\".\"overtime_surcharge\", \"visits\".\"zone_surcharge\" from \"visits\" inner join \"tickets\" on \"visits\".\"ticket_code\" = \"tickets\".\"ticket_code\" inner join \"ticket_types\" on \"tickets\".\"ticket_type_id\" = \"ticket_types\".\"id\" where \"visits\".\"status\" <> 'CLOSED'",
+        "with": null,
+        "withNoData": null,
+        "using": null,
+        "tablespace": null,
+        "materialized": false,
+        "entityType": "views"
+      }
+    }
+  ]
+}
