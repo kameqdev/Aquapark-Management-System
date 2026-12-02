@@ -14,6 +14,7 @@
     "db:seed": "bun --filter backend db:seed",
     "db:erd": "bun --filter backend db:erd",
     "db:erd:serve": "bun --filter backend db:erd:serve",
+    "test": "bun --filter backend test",
     "db:test": "bun --filter backend db:test"
   },
   "devDependencies": {

@@ -11,7 +11,8 @@
     "db:studio": "bun --env-file=../.env --bun drizzle-kit studio",
     "db:erd": "bunx @liam-hq/cli erd build --format drizzle --input src/db/schema.ts --output-dir dist/erd",
     "db:erd:serve": "bunx serve dist/erd",
-    "db:test": "bun --env-file=../.env run src/db/test-crud.ts"
+    "test": "bun --env-file=../.env test",
+    "db:test": "bun --env-file=../.env test src/db/__tests__"
   },
   "devDependencies": {
     "@types/bun": "^1.4.4",

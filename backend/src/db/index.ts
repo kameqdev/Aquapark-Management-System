@@ -5,6 +5,7 @@ import { relations } from './relations';
 
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,
+  allowExitOnIdle: true,
 });
 
 export const db = drizzle({ client: pool, relations });
