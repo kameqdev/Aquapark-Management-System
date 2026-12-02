@@ -1,4 +1,8 @@
 import { expect } from 'bun:test';
+import {
+  DbOperationError,
+  type DbOperationErrorCode,
+} from '../operations/errors';
 import { seedDatabase, type SeedResult } from '../seed';
 
 export interface PgErrorDetails {
@@ -56,6 +60,23 @@ export async function expectPgError(
     expect(details.constraint).toBe(expectedConstraint);
   }
   return details;
+}
+
+export async function expectOpError(
+  operation: Promise<unknown>,
+  expectedCode: DbOperationErrorCode
+): Promise<DbOperationError> {
+  let caught: unknown;
+  try {
+    await operation;
+  } catch (err) {
+    caught = err;
+  }
+
+  expect(caught).toBeInstanceOf(DbOperationError);
+  const opError = caught as DbOperationError;
+  expect(opError.code).toBe(expectedCode);
+  return opError;
 }
 
 export async function resetAndSeed(referenceNow?: Date): Promise<SeedResult> {
